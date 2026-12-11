@@ -1,0 +1,71 @@
+
+<!DOCTYPE html>
+<html>
+  <head>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Edu+VIC+WA+NT+Hand:wght@400..700&family=Redaction+35:ital,wght@0,400;0,700;1,400&family=Tiny5+Duo:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <title>Sleep math</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <p>How old are you?</p>
+    <br>
+    <p>Your age: <span id="ageLabel">10</span> years old</p>
+    <input type="range" id="age" min="0" max="117" value="10">
+
+    <br>
+
+    <br>
+    <p>Hours of sleep: <span id="hoursLabel">10</span> hours</p>
+    <input type="range" id="hours" min="0" max="24" value="10">
+
+<p>Each circle is one year of your life:</p>
+<div id="circles"></div>
+<p>Years spent asleep: <span id="sleepYears">0</span> years</p>
+
+
+    <script>
+      
+const age = document.getElementById("age");
+const ageLabel = document.getElementById("ageLabel");
+
+const hours = document.getElementById("hours");
+const hoursLabel = document.getElementById("hoursLabel");
+
+const circles = document.getElementById("circles");
+const sleepYears = document.getElementById("sleepYears");
+
+// Create the circles
+function updateCircles() {
+  circles.innerHTML = "";
+  const sleepPercent = (hours.value / 24) * 100;
+  const totalSleepYears = age.value * (hours.value / 24);
+  sleepYears.textContent = totalSleepYears.toFixed(1);
+
+  for (let i = 0; i < age.value; i++) {
+    const circle = document.createElement("div");
+    circle.className = "circle";
+    circle.style.background = `conic-gradient(green ${sleepPercent}%, #ddd ${sleepPercent}%)`;
+    circles.appendChild(circle);
+  }
+}
+
+// Update age when slider moves
+age.addEventListener("input", () => {
+  ageLabel.textContent = age.value;
+  updateCircles();
+});
+
+// Update hours when slider moves
+hours.addEventListener("input", () => {
+  hoursLabel.textContent = hours.value;
+  updateCircles();
+});
+
+// Create circles when page loads
+updateCircles();
+
+    </script>
+  </body>
+</html>
